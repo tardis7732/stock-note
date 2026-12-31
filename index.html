@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>상한가 노트</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#191f28;font:15px "Malgun Gothic",sans-serif;letter-spacing:-.4px}header,article,dialog{background:white}nav,main{width:min(1120px,94%);margin:auto}nav,.bar,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:72px}strong{font-size:20px;margin-right:20px}svg{vertical-align:middle;margin-right:8px}button,input,textarea{font:inherit;border:0;border-radius:11px;padding:12px 16px;color:inherit;min-height:44px}button{cursor:pointer;background:#edf2f8;font-weight:bold;color:#425169}button:hover{filter:brightness(.95)}button:disabled{opacity:.45;cursor:default}nav button{background:white;color:#68778c}nav .on,.soft{color:#1261d5;background:#eaf3ff}.blue{background:#1769ed;color:white}main{padding:34px 0}h1{font-size:28px;margin:0}h2{font-size:19px;margin:0}p,small{color:#617186}p{margin:9px 0 0}.push{margin-left:auto}article{border-radius:20px;margin-top:24px;overflow:hidden;box-shadow:0 3px 14px #243a6010}article .bar{padding:22px 25px}input,textarea{background:white;border:1px solid #d8dfe8}input[type=search]{flex:1;min-width:200px}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{padding:15px 20px;border-top:1px solid #edf0f4}th{background:#f9fafc;color:#5b6778;font-size:13px}td small{display:block;margin-top:4px}td:last-child{max-width:320px;overflow:hidden;text-overflow:ellipsis}tbody tr{cursor:pointer}tbody tr:hover{background:#f2f7ff}td button{background:none;padding:0;min-height:44px}.num{text-align:right}.red{color:#dc3448;font-weight:bold}.empty{text-align:center;padding:65px 15px}.empty button{margin-top:22px}dialog{width:min(450px,94%);border:none;border-radius:22px;padding:28px;color:inherit}dialog::backdrop{background:#10182866}textarea{width:100%;margin:12px 0;resize:vertical}#notice{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#263447;color:white;border-radius:14px;padding:16px;z-index:3}label{font-weight:bold}label input{margin-left:8px}section[hidden],div[hidden]{display:none}progress{width:100px;accent-color:#1769ed}@media(max-width:650px){nav{gap:2px}strong{font-size:17px;margin-right:5px}button{padding:10px}td,th{padding:10px}main{padding-top:22px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#191f28;font:15px "Malgun Gothic",sans-serif;letter-spacing:-.4px}header,article,dialog{background:white}nav,main{width:min(1120px,94%);margin:auto}nav,.bar,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:72px}strong{font-size:20px;margin-right:20px}svg{vertical-align:middle;margin-right:8px}button,input,textarea{font:inherit;border:0;border-radius:11px;padding:12px 16px;color:inherit;min-height:44px}button{cursor:pointer;background:#edf2f8;font-weight:bold;color:#425169}button:hover{filter:brightness(.95)}button:disabled{opacity:.45;cursor:default}nav button{background:white;color:#68778c}nav .on,.soft{color:#1261d5;background:#eaf3ff}.blue{background:#1769ed;color:white}main{padding:34px 0}h1{font-size:28px;margin:0}h2{font-size:19px;margin:0}p,small{color:#617186}p{margin:9px 0 0}.push{margin-left:auto}article{border-radius:20px;margin-top:24px;overflow:hidden;box-shadow:0 3px 14px #243a6010}article .bar{padding:22px 25px}input,textarea{background:white;border:1px solid #d8dfe8}input[type=search]{flex:1;min-width:200px}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{padding:15px 20px;border-top:1px solid #edf0f4}th{background:#f9fafc;color:#5b6778;font-size:13px}td small{display:block;margin-top:4px}td:last-child{max-width:320px;overflow:hidden;text-overflow:ellipsis}tbody tr{cursor:pointer}tbody tr:hover{background:#f2f7ff}td button{background:none;padding:0;min-height:44px}.num{text-align:right}.red{color:#dc3448;font-weight:bold}.empty{text-align:center;padding:65px 15px}.empty button{margin-top:22px}dialog{width:min(450px,94%);border:none;border-radius:22px;padding:28px;color:inherit}dialog::backdrop{background:#10182866}textarea{width:100%;margin:12px 0;resize:vertical}#notice{pointer-events:none;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#263447;color:white;border-radius:14px;padding:16px;z-index:3}label{font-weight:bold}label input{margin-left:8px}section[hidden],div[hidden]{display:none}progress{width:100px;accent-color:#1769ed}@media(max-width:650px){nav{gap:2px}strong{font-size:17px;margin-right:5px}button{padding:10px}td,th{padding:10px}main{padding-top:22px}}
 
 #list.over{outline:3px solid #1769ed;outline-offset:-4px;background:#eef6ff}
 #list td{cursor:cell;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -128,11 +128,26 @@
 #review .back{display:none}
 #review .back.open{display:block}
 @media(max-width:930px){#filters{grid-template-columns:1fr}#filters legend{flex-wrap:wrap;gap:5px}}
+
+#list table{table-layout:fixed}
+#list thead th:first-child{width:52px}
+#list thead th:nth-child(2){width:18%}
+#list thead th:nth-child(3){width:12%}
+#list thead th:nth-child(4){width:18%}
+#list thead th:nth-child(5){width:12%}
+#list tbody td{padding:0}
+#list textarea{cursor:cell;font:inherit;line-height:1.5;color:inherit;text-align:inherit}
+#list textarea.editing{cursor:text}
+#list tbody tr td.range{background:#d9f3e7;box-shadow:inset 0 0 0 1px #6abe99}
+#list td.range textarea:not(.editing){background:transparent}
+#list td.range textarea:not(.editing)::selection{color:inherit;background:transparent}
+#deleteKey{color:#b52c3b;background:#fff0f1;font-size:14px;padding:7px 12px;min-height:36px}
+#assigned h2{flex-wrap:wrap}
 </style>
 <header><nav><strong><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#1769ed"/><path d="M6 22L13 15L17 18L25 9M17 9H25V17" stroke="white" stroke-width="2.7" fill="none" stroke-linejoin="round"/></svg>상한가 노트</strong><button id="entry" class="on">기록</button><button id="analysis">분석</button><button id="manage">키워드 관리</button></nav></header>
 <main>
 <section id="write"><div class="bar"><h1>상한가 기록</h1><button class="push" id="openBook">엑셀 열기</button><button class="soft" id="load">불러오기</button><input hidden type="file" multiple accept=".xlsx" id="file"><button class="blue" id="save" disabled>저장하기</button></div>
-<article><div class="bar"><label>기록 날짜<input type="date" id="day" required></label><button id="undo" disabled>실행 취소</button><button id="clearGrid">표 비우기</button><b class="push" id="count"></b><progress value="0" max="1" id="meter"></progress></div><div id="list"></div></article></section>
+<article><div class="bar"><label>기록 날짜<input type="date" id="day" required></label><button id="recall" class="soft">저장 기록 불러오기</button><button id="undo" disabled>실행 취소</button><button id="copyGrid" class="soft">전체 복사</button><button id="clearGrid">표 비우기</button><b class="push" id="count"></b><progress value="0" max="1" id="meter"></progress></div><div id="list"></div></article></section>
 <section id="review" hidden><div class="bar heading"><h1>종목 분석</h1><div id="viewSwitch"><button id="daily" aria-pressed="true">날짜별 기록</button><button id="frequency" aria-pressed="false">종목별 횟수</button></div></div>
 <article><form id="filters">
 <div class="bar"><input type="search" id="query" aria-label="통합 검색" placeholder="통합 검색">
@@ -153,7 +168,7 @@
 <div><h2>키워드<small id="keyCount"></small></h2>
 <form id="keyForm"><input type="search" id="keySearch" aria-label="키워드 검색 또는 생성" maxlength="100" placeholder="키워드 검색"><button id="createKey" class="blue">생성</button></form>
 <div id="choices"></div></div>
-<div id="assigned"><h2><span id="keyName"></span><small id="memberCount"></small></h2><div id="members"></div></div>
+<div id="assigned"><h2><span id="keyName"></span><small id="memberCount"></small><button id="deleteKey">키워드 삭제</button></h2><div id="members"></div></div>
 <div><h2>종목<small id="unassigned"></small></h2><input type="search" id="stockSearch" aria-label="종목 검색" placeholder="종목명 또는 종목코드 검색"><div id="stocks"></div></div>
 </article><p id="folder"></p></section>
 </main>
@@ -178,7 +193,7 @@ function sync(data){
  historyRows=data.records.map(([d,...v])=>({d,v})).sort((a,b)=>b.d.localeCompare(a.d))}
 function hydrate(){for(const r of rows)if(!r.edited)r.v[9]=historyRows.find(x=>x.d===day.value&&x.v[1]===r.v[1])?.v[9]||r.original;draw()}
 function grid(){
- rowAnchor=null
+ rowAnchor=null;selection=null;selecting=false
  const t=document.createElement('table')
  $('list').replaceChildren(t)
  const h=t.createTHead(),body=t.createTBody()
@@ -198,43 +213,126 @@ function grid(){
  e.preventDefault();chooseRow(Math.max(0,Math.min(body.rows.length-1,i+(e.key==='ArrowUp'?-1:1))),e.shiftKey)
  }}
 
- const fields=cols.slice(0,4).map(j=>v[j]==null||v[j]===''?'':j===6?(v[j]>0?'+':'')+v[j]+'%':[3,5].includes(j)&&Number.isFinite(+v[j])?fmt(v[j]):v[j])
- const cells=fields.map((x,j)=>add(tr,'td',x,j===3?'num red':''))
- const tag=document.createElement('textarea')
- tag.rows=1;tag.className='keyword';tag.maxLength=300;tag.value=v[0]||''
- tag.setAttribute('aria-label',(v[2]||i+2)+' 키워드')
- cells[0].replaceChildren(tag)
- tag.onfocus=()=>{active=[i,0]}
- tag.onbeforeinput=()=>{if(!tag.dataset.typing){snapshot();tag.dataset.typing='1'}}
- tag.onblur=()=>delete tag.dataset.typing
- tag.oninput=()=>{const row=ensure(i);row.tagEdited=true;row.v[0]=tag.value;dirty=true;fitReason(tag);counts()}
- tag.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!body.rows[i+1])draw();focusCell(i+1,0)}}
- const last=add(tr,'td','')
- cells.push(last)
- cells.forEach((c,x)=>{
- c.tabIndex=0;c.dataset.row=i;c.dataset.col=x
- c.onfocus=()=>{active=[i,x]}
- c.onkeydown=e=>{
- if(e.target!==c)return
- const move={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key]
- if(move){e.preventDefault();focusCell(i+move[0],x+move[1])}
- if(e.key==='Enter')input.focus()
+ for(const [x,k] of cols.entries()){
+ const c=add(tr,'td','',k===6?'num red':'')
+ c.dataset.row=i;c.dataset.col=x
+ const input=document.createElement('textarea')
+ input.rows=1;input.spellcheck=false
+ input.value=displayValue(v,k)
+ input.setAttribute('aria-label',(i+2)+'행 '+titles[x+1])
+ if(!x)input.className='keyword'
+ c.append(input)
+ input.onfocus=()=>{active=[i,x]}
+ input.onblur=()=>{
+ const changed=input.dataset.typing;delete input.dataset.typing;delete input.dataset.freshCode;input.classList.remove('editing')
+ const r=rows[i];if(!r||!changed||r.v[k]!==input.value)return
+ if(k===6&&input.value.trim()&&Number.isFinite(rate(input.value))){
+ r.v[k]=rate(input.value);input.value=displayValue(r.v,k)
  }
- })
- const input=document.createElement('textarea');input.rows=1;input.value=v[9]||'';input.maxLength=3000;input.setAttribute('aria-label',(v[2]||i+2)+' 상승이유');last.append(input)
- input.onfocus=()=>{active=[i,4]}
+ if(k===1&&input.value.trim()){
+ r.v[1]=normalize(input.value);input.value=r.v[1];fillTag(r)
+ tr.cells[1].firstChild.value=r.v[0]||'';fitReason(tr.cells[1].firstChild)
+ }
+ fitReason(input)
+ }
  input.onbeforeinput=()=>{if(!input.dataset.typing){snapshot();input.dataset.typing='1'}}
- input.onblur=()=>delete input.dataset.typing
- input.oninput=()=>{fitReason(input);const row=ensure(i);row.edited=true;dirty=true;row.v[9]=input.value;counts()}
- input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!body.rows[i+1])draw();focusCell(i+1,4)}}
- if(v[2]){const b=document.createElement('button');b.textContent=v[2];cells[2].replaceChildren(b);b.onclick=()=>cells[2].focus();b.ondblclick=()=>input.focus()}
+ input.oninput=()=>{
+ const row=ensure(i)
+ if(k===1&&!input.dataset.freshCode){
+ if(row.v[1]){
+ row.tagEdited=false;row.importTag=''
+ }
+ input.dataset.freshCode='1'
+ }
+ if(k===0)row.tagEdited=true
+ if(k===9)row.edited=true
+ row.v[k]=input.value
+ if(k===1){
+ fillTag(row);tr.cells[1].firstChild.value=row.v[0]||'';fitReason(tr.cells[1].firstChild)
+ }
+ input.classList.add('editing');dirty=true;fitReason(input);counts()
+ }
+ c.onmousedown=e=>{
+ if(e.button!==0||input.classList.contains('editing')&&e.target===input&&!e.shiftKey)return
+ e.preventDefault()
+ if(e.detail>=2){focusCell(i,x);editText(input);return}
+ const start=e.shiftKey&&selection?selection.start:[i,x]
+ focusCell(i,x);mark(start,[i,x]);selecting=true
+ }
+ c.onmouseenter=e=>{
+ if(selecting&&e.buttons===1&&selection)mark(selection.start,[i,x])
+ }
+ input.onkeydown=e=>{
+ if(e.isComposing)return
+ const editing=input.classList.contains('editing')
+ if(e.key==='F2'){e.preventDefault();editText(input);return}
+ if(e.key==='Escape'){e.preventDefault();focusCell(i,x);return}
+ if(e.key==='Enter'&&e.shiftKey){input.classList.add('editing');return}
+ if(e.key==='Tab'||e.key==='Enter'){
+ e.preventDefault()
+ const next=e.key==='Tab'?x+(e.shiftKey?-1:1):x
+ const y=i+(e.key==='Enter'||next===cols.length?1:next<0?-1:0)
+ if(y>=body.rows.length){ensure(i);draw()}
+ focusCell(y,(next+cols.length)%cols.length);return
+ }
+ if(editing)return
+ const move={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key]
+ if(move){
+ e.preventDefault()
+ const start=selection?.start||active
+ const y=Math.max(0,Math.min(body.rows.length-1,i+move[0]))
+ const col=Math.max(0,Math.min(cols.length-1,x+move[1]))
+ focusCell(y,col);if(e.shiftKey)mark(start,[y,col])
+ }
+ }
+ }
  }}
 const cols=[0,1,2,6,9],list=$('list')
-let active=[0,0],undoStack=[]
-function focusCell(i,x){
- const c=list.querySelector('tbody')?.rows[i]?.cells[x+1]
- if(c&&x>=0)(c.querySelector('textarea')||c).focus()
+let active=[0,0],undoStack=[],selection=null,selecting=false
+function displayValue(v,k){
+ if(v[k]==null||v[k]==='')return ''
+ return k===6&&Number.isFinite(rate(v[k]))?(rate(v[k])>0?'+':'')+rate(v[k])+'%':String(v[k])
 }
+function editText(el){
+ el.classList.add('editing')
+ el.setSelectionRange(el.value.length,el.value.length)
+}
+function mark(start,end){
+ selection={start,end,top:Math.min(start[0],end[0]),bottom:Math.max(start[0],end[0]),left:Math.min(start[1],end[1]),right:Math.max(start[1],end[1])}
+ list.querySelectorAll('td.range').forEach(c=>c.classList.remove('range'))
+ const body=list.querySelector('tbody')
+ for(let y=selection.top;y<=selection.bottom;y++)
+ for(let x=selection.left;x<=selection.right;x++)body.rows[y]?.cells[x+1]?.classList.add('range')
+}
+document.addEventListener('mouseup',()=>selecting=false)
+function focusCell(i,x){
+ const input=list.querySelector('tbody')?.rows[i]?.cells[x+1]?.querySelector('textarea')
+ if(!input)return
+ input.focus();input.classList.remove('editing');input.select()
+ active=[i,x];mark(active,active)
+}
+function currentRange(){
+ if(rowAnchor!==null)return {top:Math.min(rowAnchor,active[0]),bottom:Math.max(rowAnchor,active[0]),left:0,right:4}
+ return selection||{top:active[0],bottom:active[0],left:active[1],right:active[1]}
+}
+let withHeaders=false
+$('copyGrid').onclick=()=>{
+ let last=rows.length-1
+ while(last>0&&!populated(rows[last]))last--
+ focusCell(0,0);mark([0,0],[last,4])
+ withHeaders=true
+ try{if(document.execCommand('copy'))toast('열 제목과 기록을 복사했어요.');else toast('Ctrl+C로 복사해 주세요.')}
+ finally{withHeaders=false}
+}
+list.addEventListener('copy',e=>{
+ if(e.target.classList.contains('editing')&&e.target.selectionStart!==e.target.selectionEnd)return
+ const {top,bottom,left,right}=currentRange(),matrix=[]
+ for(let y=top;y<=bottom;y++)matrix.push(cols.slice(left,right+1).map(k=>displayValue(rows[y]?.v||[],k)))
+ e.preventDefault()
+ if(withHeaders)matrix.unshift(titles.slice(1))
+ const formats=clip(matrix,left,true)
+ for(const [type,value] of Object.entries(formats))e.clipboardData.setData(type,value)
+})
 function ensure(i){
  while(rows.length<=i)rows.push({v:Array(10).fill(null),original:''})
  return rows[i]
@@ -253,6 +351,7 @@ function clearRows(){
  list.querySelectorAll('tr.chosen').forEach(tr=>tr.classList.remove('chosen'))
 }
 function chooseRow(i,extend){
+ selection=null;list.querySelectorAll(".range").forEach(c=>c.classList.remove("range"))
  if(!extend||rowAnchor===null)rowAnchor=i
  active=[i,0]
  const body=list.querySelector('tbody')
@@ -264,7 +363,11 @@ list.onfocusout=e=>{if(!list.contains(e.relatedTarget))clearRows()}
 list.onkeydown=e=>{
  if(e.isComposing)return
  if(e.ctrlKey&&e.key.toLowerCase()==='z'&&undoStack.length){e.preventDefault();$('undo').click();return}
- if(!['Backspace','Delete'].includes(e.key)||e.target.matches('input,textarea'))return
+ if(e.target.classList.contains('editing'))return
+ if(e.ctrlKey&&e.key.toLowerCase()==='a'){
+ e.preventDefault();mark([0,0],[Math.max(0,rows.length-1),4]);return
+ }
+ if(!['Backspace','Delete'].includes(e.key))return
  e.preventDefault()
  if(e.repeat)return
  const [i,x]=active
@@ -275,13 +378,18 @@ list.onkeydown=e=>{
  const removed=rows.splice(first,last-first+1)
  dirty=rows.some(populated);draw();chooseRow(first,false)
  toast(removed.length+'개 행을 표에서 지웠어요. Ctrl+Z로 되돌릴 수 있어요.')
- }else if(e.target.closest('td')&&rows[i]&&rows[i].v[cols[x]]!=null){
+ }else if(e.target.closest('td')){
+ const {top,bottom,left,right}=currentRange()
  snapshot()
- const r=rows[i]
- r.v[cols[x]]=''
- if(x===4)r.edited=true
- if(x===0)r.tagEdited=true
- dirty=true;draw();focusCell(i,x)
+ for(let y=top;y<=bottom;y++){
+ const r=rows[y];if(!r)continue
+ for(let j=left;j<=right;j++){
+ r.v[cols[j]]=''
+ if(j===4)r.edited=true
+ if(j===0)r.tagEdited=true
+ }
+ }
+ dirty=true;draw();focusCell(top,left);mark([top,left],[bottom,right])
  }
 }
 $('clearGrid').onclick=()=>{snapshot();rows=[];active=[0,0];dirty=false;draw()}
@@ -290,16 +398,16 @@ const titles=['날짜','키워드','종목코드','종목명','등락률','상�
 document.addEventListener('copy',e=>document.activeElement?.copyRange?.(e))
 let dragging=false
 document.addEventListener('mouseup',()=>dragging=false)
-function clip(matrix,left=0){
+function clip(matrix,left=0,record=false){
  const html=document.createElement('table')
  for(const row of matrix){
  const tr=html.insertRow()
  row.forEach((x,i)=>{
  const td=tr.insertCell()
- if([1,2,3,5].includes(left+i))td.setAttribute('style','mso-number-format:"\\@";')
+ if((record?[0,1,2,4]:[1,2,3,5]).includes(left+i))td.setAttribute('style','mso-number-format:"\\@";')
  td.textContent=x
  })}
- return {'text/plain':matrix.map(row=>row.map(x=>x.replace(/[\t\r\n]+/g,' ')).join('\t')).join('\r\n'),'text/html':html.outerHTML}
+ return {'text/plain':matrix.map(row=>row.map(x=>/[\t\r\n"]/.test(x)?'"'+x.replaceAll('"','""')+'"':x).join('\t')).join('\r\n'),'text/html':html.outerHTML}
 }
 function table(id,data,grouped=false){
  const headers=grouped?['횟수','키워드','종목코드','종목명','최근 기록일']:titles
@@ -367,7 +475,7 @@ function counts(){
  $('meter').value=data.filter(r=>r.v[9]).length/(data.length||1)
  $('save').disabled=!data.length||!day.validity.valid
  $('undo').disabled=!undoStack.length
- $('clearGrid').disabled=!data.length
+ $('copyGrid').disabled=$('clearGrid').disabled=!data.length
 }
 function fitReason(el){
  el.style.height='auto'
@@ -419,8 +527,10 @@ document.addEventListener('paste',e=>{
  if(d.files[0]?.name.endsWith('.xlsx')){e.preventDefault();appendFiles([...d.files]);return}
  const text=d.getData('text/plain')
  if(!text)return
+ if(e.target.classList.contains('editing')&&!/[\t\n\r]/.test(text))return
  e.preventDefault()
- pasteCells(text,...active)
+ const bounds=currentRange()
+ pasteCells(text,bounds.top,bounds.left)
 })
 function parseCells(text){
  const lines=[[]];let field='',quoted=false
@@ -439,6 +549,8 @@ function parseCells(text){
 }
 function pasteCells(text,y,x){
  const data=parseCells(text)
+ const analysis=data[0][0]==='날짜'&&data[0][1]==='키워드'||data[0].length===6&&/^\d{4}-\d{2}-\d{2}$/.test(data[0][0])
+ if(analysis)data.forEach(line=>line.shift())
  const hasTag=data[0][0]==='키워드',hasArrow=data[0].includes('대비')
  const header=data[0].indexOf('종목코드')
  if(header>=0&&data[0][header+1]==='종목명')data.shift()
@@ -461,7 +573,7 @@ function pasteCells(text,y,x){
  const r=ensure(y+i),oldCode=r.v[1]
  line.slice(0,width).forEach((raw,j)=>{
  const k=cols[x+j];let value=raw.trim()
- if(k===1&&value)value=value.replace(/^'/,'')
+ if(k===1&&value)value=normalize(value.replace(/^'/,''))
  if(k===6&&value){
  const n=value.replace(/[,%원 ]/g,'')
  if(n&&Number.isFinite(+n))value=+n
@@ -474,29 +586,45 @@ function pasteCells(text,y,x){
  fillTag(r)
  })
  dirty=true;active=[y,x];draw();focusCell(y,x)
- const body=list.querySelector('tbody')
- data.forEach((line,i)=>line.slice(0,width).forEach((_,j)=>body.rows[y+i].cells[x+j+1].classList.add('pasted')))
+ mark([y,x],[y+data.length-1,x+width-1])
  toast(data.length+'행 × '+(width)+'열 붙여넣기'+(sourceSheet&&width>6?' · H열 이후 제외':''))
+}
+$('recall').onclick=async()=>{
+ if(!day.validity.valid)return day.reportValidity()
+ const data=await api('records');if(!data)return
+ const found=data.records.filter(r=>r[0]===day.value)
+ if(!found.length)return toast('선택한 날짜에 저장된 기록이 없어요.')
+ if(dirty&&!confirm('저장하지 않은 표를 바꾸고 선택한 날짜의 기록을 불러올까요?'))return
+ sync(data);snapshot()
+ rows=found.map(([d,...v])=>({v,original:v[9],sourceDay:d,sourceCode:v[1]}))
+ active=[0,0];dirty=false;draw()
 }
 day.oninput=hydrate
 $('cancel').onclick=()=>$('editor').close()
 $('form').onsubmit=async e=>{e.preventDefault();const value=$('reason').value.trim()
  if(current.d){const v=current.v.slice();v[9]=value;$('editor').close();if(await persist(current.d,[v])){review();if(!dirty)hydrate()}}
  else{current.edited=true;current.v[9]=value;dirty=true;draw();$('editor').close()}}
-async function persist(d,rows){const data=await api('save',JSON.stringify({d,rows}));if(!data)return false;sync(data);toast(d+' 시트에 저장했어요');return true}
+async function persist(d,rows,renamed={}){const data=await api('save',JSON.stringify({d,rows,renamed}));if(!data)return false;sync(data);toast(d+' 시트에 저장했어요');return true}
 $('save').onclick=async()=>{
- const seen=new Set(),data=[]
+ const seen=new Set(),data=[],renamed={}
  for(const [i,r] of rows.entries()){
  if(!populated(r))continue
  const v=r.v.slice()
- if(v[1])v[1]=String(v[1]).padStart(6,'0')
+ if(v[1])v[1]=normalize(v[1])
+ if(v[2])v[2]=String(v[2]).trim()
+ if(v[6]!=null&&String(v[6]).trim()){
+ if(!Number.isFinite(rate(v[6]))){focusCell(i,3);toast((i+2)+'행 등락률에 숫자를 입력하세요.');return}
+ v[6]=rate(v[6])
+ }else v[6]=null
+ if(r.sourceDay===day.value&&r.sourceCode!==v[1])renamed[r.sourceCode]=v[1]
  if(!v[1]||!v[2]||seen.has(v[1])){focusCell(i,1);toast((i+2)+'행의 종목코드와 종목명, 중복 여부를 확인하세요.');return}
  seen.add(v[1])
  if(!r.tagEdited&&(!r.importTag||items[v[1]]))v[0]=null;else v[0]=cleanTags(v[0])
  if(!r.edited&&!v[9])v[9]=null
  data.push(v)
  }
- if(await persist(day.value,data)){dirty=false;undoStack=[];rows.forEach(r=>{r.edited=false;r.tagEdited=false;r.importTag='';fillTag(r)});hydrate()}
+ if(Object.keys(renamed).length&&!confirm('변경한 종목코드로 이 날짜의 기존 기록을 수정할까요?'))return
+ if(await persist(day.value,data,renamed)){dirty=false;undoStack=[];rows.forEach(r=>{if(r.v[1]){r.sourceDay=day.value;r.sourceCode=normalize(r.v[1])}r.edited=false;r.tagEdited=false;r.importTag='';fillTag(r)});hydrate()}
 }
 let groupedMode=false,detail='',previous=null,maxCount=1
 let selectedCode=''
@@ -696,6 +824,7 @@ function renderOptions(){
  box.replaceChildren();members.replaceChildren();stocks.replaceChildren()
  $('keyCount').textContent=keys.length+'개'
  $('unassigned').textContent='미할당 '+all.filter(([,v])=>!terms(v[1]).length).length+'개'
+ $('deleteKey').disabled=!choice
  $('keyName').textContent=choice||'키워드를 만들어 주세요'
  for(const key of keys){
  if(!matchesAny(key,q))continue
@@ -713,6 +842,21 @@ function renderOptions(){
  $('memberCount').textContent=choice?members.childElementCount+'종목':''
  if(!members.childElementCount)members.append(el('div',choice?'종목을 여기로 끌어다 놓으세요.':'왼쪽에서 키워드를 선택하세요.','keyEmpty'))
  if(!stocks.childElementCount)stocks.append(el('div','추가할 종목이 없어요.','keyEmpty'))
+}
+$('deleteKey').onclick=async()=>{
+ const keyword=choice
+ if(!keyword||savingKey)return
+ const count=Object.values(options()).filter(([,words])=>hasKey(words,keyword)).length
+ if(!confirm('“'+keyword+'” 키워드를 삭제할까요?\n연결된 '+count+'개 종목의 모든 날짜에서 이 키워드만 지워집니다.'))return
+ savingKey=true;$('keyPanel').inert=true
+ try{
+ const data=await api('remove-keyword',JSON.stringify({keyword}));if(!data)return
+ const without=value=>terms(value).filter(t=>!sameKey(t,keyword)).join(', ')
+ for(const set of [rows,...undoStack.map(s=>s.rows)])for(const r of set){
+ r.v[0]=without(r.v[0]);r.importTag=without(r.importTag)
+ }
+ sync(data);choice='';$('keySearch').value='';renderOptions();toast(keyword+' 키워드를 삭제했어요.')
+ }finally{savingKey=false;$('keyPanel').inert=false}
 }
 $('manage').onclick=async()=>{
  const data=await api('records');if(!data)return

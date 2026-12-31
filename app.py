@@ -34,6 +34,29 @@ def catalog(w):
 def put(c,value):
     c.value=value
     if isinstance(value,str):c.data_type='s'
+def clean_keywords(value, exclude=''):
+    result={}
+    for part in str(value or '').replace('，', ',').split(','):
+        word=part.strip()
+        if word and word.casefold()!=exclude.casefold():
+            result.setdefault(word.casefold(),word)
+    return ', '.join(result.values())
+
+
+def remove_keyword(keyword):
+    keyword=keyword.strip()
+    if not keyword or not out.exists():return
+    w=load_workbook(out)
+    items=catalog(w)
+    for entry in items.values():
+        entry[1]=clean_keywords(entry[1],keyword)
+    if sheet in w:
+        for cell in w[sheet]['E'][1:]:
+            if str(cell.value or '').strip().casefold()==keyword.casefold():
+                cell.value=None
+    commit(w,items)
+
+
 def keyword_names(w,items):
     names={}
     if sheet in w and w[sheet]['E1'].value=='키워드 목록':
@@ -66,6 +89,7 @@ def commit(w,items,created=''):
     t['E1'].font=Font(color='FFFFFF',bold=True)
     t['E1'].fill=PatternFill('solid',fgColor='2563EB')
     t.column_dimensions['E'].width=30
+    for cell in t['E'][1:]:cell.value=None
     for i,word in enumerate(names,2):put(t.cell(i,5),word)
 
     for s in dates(w):
@@ -87,7 +111,7 @@ def update_keyword(symbol='',name='',keyword=''):
     items=catalog(w)
     if symbol:
         assert name
-        items[code(symbol)]=[name,keyword.strip()]
+        items[code(symbol)]=[name,clean_keywords(keyword)]
         commit(w,items)
     else:
         assert keyword.strip() and not any(c in keyword for c in ',，')
@@ -115,7 +139,7 @@ def state():
     records=[[s.title,items[code(r[1])][1],code(r[1]),*r[2:]] for s in dates(w) for r in s.iter_rows(min_row=2,max_col=10,values_only=True) if r[1]]
     return dict(records=records,items=items,keywords=keyword_names(w,items),folder=str(out.parent))
 def records():return state()['records']
-def save(d,rows):
+def save(d,rows,renamed=None):
     assert date.fromisoformat(d).isoformat()==d
     if out.exists():w=load_workbook(out)
     else:
@@ -134,10 +158,14 @@ def save(d,rows):
     s=w[d]
     s.column_dimensions['A'].hidden=False
     idx={code(c.value):c.row for c in s['B'][1:] if c.value}
+    for old,new in (renamed or {}).items():
+        if old not in idx or new in idx or new not in {r[1] for r in rows}:
+            raise ValueError('code conflict')
+        idx[new]=idx.pop(old)
     for r in rows:
         assert len(r)==10 and r[1]
         r[1]=code(r[1])
-        items[r[1]]=[r[2],str(r[0]).strip() if r[0] is not None else items.get(r[1],[None,''])[1]]
+        items[r[1]]=[r[2],clean_keywords(r[0]) if r[0] is not None else items.get(r[1],[None,''])[1]]
         i=idx.setdefault(r[1],s.max_row+1)
         for j,v in enumerate(r,1):
             if j in (1,8,9):v=None
@@ -176,6 +204,7 @@ class Handler(BaseHTTPRequestHandler):
                     os.startfile(str(out.parent))
                 return self.reply(b'{}')
             if self.path=='/save':save(**json.loads(data))
+            if self.path=='/remove-keyword':remove_keyword(**json.loads(data))
             if self.path=='/keyword':update_keyword(**json.loads(data))
             result=parse(data) if self.path=='/import' else state()
             b=json.dumps(result,default=str)
