@@ -131,7 +131,7 @@
 </style>
 <header><nav><strong><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#1769ed"/><path d="M6 22L13 15L17 18L25 9M17 9H25V17" stroke="white" stroke-width="2.7" fill="none" stroke-linejoin="round"/></svg>상한가 노트</strong><button id="entry" class="on">기록</button><button id="analysis">분석</button><button id="manage">키워드 관리</button></nav></header>
 <main>
-<section id="write"><div class="bar"><h1>상한가 기록</h1><button class="soft push" id="load">불러오기</button><input hidden type="file" multiple accept=".xlsx" id="file"><button class="blue" id="save" disabled>저장하기</button></div>
+<section id="write"><div class="bar"><h1>상한가 기록</h1><button class="push" id="openBook">엑셀 열기</button><button class="soft" id="load">불러오기</button><input hidden type="file" multiple accept=".xlsx" id="file"><button class="blue" id="save" disabled>저장하기</button></div>
 <article><div class="bar"><label>기록 날짜<input type="date" id="day" required></label><button id="undo" disabled>실행 취소</button><button id="clearGrid">표 비우기</button><b class="push" id="count"></b><progress value="0" max="1" id="meter"></progress></div><div id="list"></div></article></section>
 <section id="review" hidden><div class="bar heading"><h1>종목 분석</h1><div id="viewSwitch"><button id="daily" aria-pressed="true">날짜별 기록</button><button id="frequency" aria-pressed="false">종목별 횟수</button></div></div>
 <article><form id="filters">
@@ -386,6 +386,7 @@ new ResizeObserver(([entry])=>{
  if(width!==previousWidth){previousWidth=width;fitAll()}
 }).observe(list)
 function draw(){counts();grid();fitAll()}
+$('openBook').onclick=()=>api('open-workbook')
 $('load').onclick=()=>file.click()
 file.onchange=()=>{appendFiles([...file.files]);file.value=''}
 list.ondragover=e=>{e.preventDefault();list.classList.add('over')}

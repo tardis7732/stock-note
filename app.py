@@ -1,7 +1,7 @@
 from http.server import BaseHTTPRequestHandler,HTTPServer
 from pathlib import Path
 from datetime import date
-import json,io,webbrowser,sys
+import json,io,webbrowser,sys,os
 from openpyxl import Workbook,load_workbook
 from openpyxl.styles import Font,PatternFill,Alignment
 
@@ -116,7 +116,7 @@ def state():
     return dict(records=records,items=items,keywords=keyword_names(w,items),folder=str(out.parent))
 def records():return state()['records']
 def save(d,rows):
-    assert date.fromisoformat(d).isoformat()==d and rows
+    assert date.fromisoformat(d).isoformat()==d
     if out.exists():w=load_workbook(out)
     else:
         w=Workbook()
@@ -169,6 +169,12 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get('Origin')!=url or self.headers.get('X-Note')!='1':return self.send_error(403)
         try:
             data=self.rfile.read(int(self.headers['Content-Length']))
+            if self.path=='/open-workbook':
+                if not out.exists():save(date.today().isoformat(),[])
+                try:os.startfile(str(out))
+                except OSError:
+                    os.startfile(str(out.parent))
+                return self.reply(b'{}')
             if self.path=='/save':save(**json.loads(data))
             if self.path=='/keyword':update_keyword(**json.loads(data))
             result=parse(data) if self.path=='/import' else state()
@@ -179,7 +185,8 @@ class Handler(BaseHTTPRequestHandler):
 if __name__=='__main__':
     test='--test' in sys.argv
     if test:out=root/'test.xlsx'
-    url='http://127.0.0.1:'+('18763' if test else '18764')
+    elif not out.exists():save(date.today().isoformat(),[])
+    url='http://127.0.0.1:'+('18763' if test else ('18765' if root.name=='상한가 노트' else '18764'))
     try:server=HTTPServer(('127.0.0.1',int(url[-5:])),Handler)
     except OSError:
         webbrowser.open(url)
